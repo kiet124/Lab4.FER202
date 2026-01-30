@@ -1,77 +1,115 @@
+import React, { useReducer } from "react";
 
-import React, { useState } from 'react';
-import { Container, Row, Col, Button } from 'react-bootstrap';
+/* ===== REDUCER ===== */
+function reducer(state, action) {
+  switch (action.type) {
+    case "SET_INPUT_USERNAME":
+      return { ...state, inputUsername: action.value };
+    case "SET_INPUT_AGE":
+      return { ...state, inputAge: action.value };
+    case "SUBMIT":
+      return {
+        ...state,
+        username: state.inputUsername,
+        age: state.inputAge,
+      };
+    default:
+      throw new Error("Invalid action");
+  }
+}
 
-function TestUseState() {
-  // State hiển thị
-  const [username, setUsername] = useState('');
-  const [age, setAge] = useState('');
-
-  // State nhập liệu
-  const [inputUsername, setInputUsername] = useState('');
-  const [inputAge, setInputAge] = useState('');
-
-  // Xử lý khi nhấn Submit
-  const handleSubmit = () => {
-    setUsername(inputUsername);
-    setAge(inputAge);
-  };
+function TestUseReducer() {
+  const [state, dispatch] = useReducer(reducer, {
+    username: "",
+    age: "",
+    inputUsername: "",
+    inputAge: "",
+  });
 
   return (
-    <div>
-      <h2>Test useState Hook</h2>
+    <div style={styles.container}>
+      <div style={styles.card}>
+        <h2 style={styles.title}>Test useReducer Hook</h2>
 
-      <Container>
-        {/* Username */}
-        <Row className="mb-3">
-          <Col md={2}>
-            <label className="form-label">Username:</label>
-          </Col>
-          <Col md={4}>
-            <input
-              type="text"
-              className="form-control"
-              value={inputUsername}
-              onChange={(e) => setInputUsername(e.target.value)}
-            />
-          </Col>
-        </Row>
+        <input
+          style={styles.input}
+          placeholder="Username"
+          value={state.inputUsername}
+          onChange={(e) =>
+            dispatch({ type: "SET_INPUT_USERNAME", value: e.target.value })
+          }
+        />
 
-        {/* Age */}
-        <Row className="mb-3">
-          <Col md={2}>
-            <label className="form-label">Age:</label>
-          </Col>
-          <Col md={4}>
-            <input
-              type="number"
-              className="form-control"
-              value={inputAge}
-              onChange={(e) => setInputAge(e.target.value)}
-            />
-          </Col>
-        </Row>
+        <input
+          style={styles.input}
+          type="number"
+          placeholder="Age"
+          value={state.inputAge}
+          onChange={(e) =>
+            dispatch({ type: "SET_INPUT_AGE", value: e.target.value })
+          }
+        />
 
-        {/* Submit Button */}
-        <Row className="mb-3">
-          <Col md={6}>
-            <Button variant="primary" onClick={handleSubmit}>
-              Submit
-            </Button>
-          </Col>
-        </Row>
+        <button
+          style={styles.button}
+          onClick={() => dispatch({ type: "SUBMIT" })}
+        >
+          Submit
+        </button>
 
-        {/* Label hiển thị */}
-        <Row>
-          <Col md={6}>
-            <label className="form-label">
-              My name is {username}, age {age}
-            </label>
-          </Col>
-        </Row>
-      </Container>
+        {state.username && (
+          <p style={styles.result}>
+            👋 My name is <b>{state.username}</b>, age <b>{state.age}</b>
+          </p>
+        )}
+      </div>
     </div>
   );
 }
 
-export default TestUseState;
+/* ===== INLINE STYLES ===== */
+const styles = {
+  container: {
+    minHeight: "80vh",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    background: "#f5f7fa",
+  },
+  card: {
+    background: "#fff",
+    padding: 20,
+    borderRadius: 8,
+    width: 350,
+    boxShadow: "0 4px 10px rgba(0,0,0,0.1)",
+  },
+  title: {
+    textAlign: "center",
+    marginBottom: 20,
+  },
+  input: {
+    width: "100%",
+    padding: 8,
+    marginBottom: 10,
+    borderRadius: 4,
+    border: "1px solid #ccc",
+  },
+  button: {
+    width: "100%",
+    padding: 10,
+    background: "#007bff",
+    color: "#fff",
+    border: "none",
+    borderRadius: 4,
+    cursor: "pointer",
+  },
+  result: {
+    marginTop: 15,
+    textAlign: "center",
+    background: "#e9f5ff",
+    padding: 10,
+    borderRadius: 4,
+  },
+};
+
+export default TestUseReducer;
