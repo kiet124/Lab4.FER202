@@ -1,12 +1,20 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 function NavBar() {
   return (
-    <nav>
-      <Link to="/ex1">Exercise 1</Link> | 
-      <Link to="/ex2">Exercise 2</Link> | 
-      <Link to="/ex3">Exercise 3</Link> | 
-      <Link to="/ex4">Exercise 4</Link>
+    <nav className="navbar">
+      <NavLink className="nav-link" to="/ex1">
+        Exercise 1
+      </NavLink>
+      <NavLink className="nav-link" to="/ex2">
+        Exercise 2
+      </NavLink>
+      <NavLink className="nav-link" to="/ex3">
+        Exercise 3
+      </NavLink>
+      <NavLink className="nav-link" to="/ex4">
+        Exercise 4
+      </NavLink>
     </nav>
   );
 }

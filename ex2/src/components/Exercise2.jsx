@@ -1,36 +1,60 @@
-import { useState } from "react";
+import { useReducer, useState } from "react";
+
+/* ===== REDUCER ===== */
+function reducer(state, action) {
+  switch (action.type) {
+    case "OPEN_MODAL":
+      return true;
+    case "CLOSE_MODAL":
+      return false;
+    default:
+      return state;
+  }
+}
 
 function Exercise2() {
-  const [isShowModal, setIsShowModal] = useState(false);
+  const [isShowModal, dispatch] = useReducer(reducer, false);
+  const [message, setMessage] = useState("");
 
   const handleConfirm = () => {
-    alert("Xử lý đơn hàng thành công!");
-    setIsShowModal(false);
+    setMessage("✅ Xử lý đơn hàng thành công!");
+    dispatch({ type: "CLOSE_MODAL" });
+
+    // Tự ẩn sau 3s (cô rất thích kiểu này)
+    setTimeout(() => setMessage(""), 3000);
   };
 
   return (
-    <div>
-      <h2>Exercise 2 - Modal</h2>
+    <div className="page">
+      <div className="card">
+        <h2>Exercise 2 – Modal</h2>
 
-      <button onClick={() => setIsShowModal(true)}>
-        Xử lý đơn hàng
-      </button>
+        <button className="btn primary" onClick={() => dispatch({ type: "OPEN_MODAL" })}>
+          Xử lý đơn hàng
+        </button>
 
-      {isShowModal && (
-        <div style={{ border: "1px solid black", padding: 20, marginTop: 10 }}>
-          <div style={{ display: "flex", justifyContent: "space-between" }}>
-            <h3>Xác nhận</h3>
-            <button onClick={() => setIsShowModal(false)}>X</button>
+        {/* THÔNG BÁO */}
+        {message && <p className="alert success">{message}</p>}
+
+        {/* MODAL */}
+        {isShowModal && (
+          <div className="modal">
+            <p>Bạn có chắc chắn muốn duyệt đơn hàng?</p>
+
+            <div className="actions">
+              <button className="btn success" onClick={handleConfirm}>
+                Xác nhận
+              </button>
+              <button
+                className="btn danger"
+                onClick={() => dispatch({ type: "CLOSE_MODAL" })}
+              >
+                Hủy
+              </button>
+            </div>
           </div>
-
-          <p>
-            Bạn có chắc chắn muốn duyệt đơn hàng này để chuyển sang bộ phận kho không?
-          </p>
-
-          <button onClick={handleConfirm}>Xác nhận</button>
-          <button onClick={() => setIsShowModal(false)}>Hủy</button>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

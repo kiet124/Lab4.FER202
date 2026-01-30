@@ -1,4 +1,6 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import "./App.css";
+
 import NavBar from "./components/NavBar";
 import Exercise1 from "./components/Exercise1";
 import Exercise2 from "./components/Exercise2";
@@ -11,6 +13,7 @@ function App() {
       <NavBar />
 
       <Routes>
+        <Route path="/" element={<Navigate to="/ex1" />} />
         <Route path="/ex1" element={<Exercise1 />} />
         <Route path="/ex2" element={<Exercise2 />} />
         <Route path="/ex3" element={<Exercise3 />} />
